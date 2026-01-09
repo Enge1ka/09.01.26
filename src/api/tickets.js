@@ -119,25 +119,43 @@ router.post('/', isAuthenticated, upload.single('attachment'), async (req, res) 
 });
 
 // PUT /api/tickets/:id - Update a ticket
-router.put('/:id', hasRole(['admin', 'tech']), async (req, res) => {
+router.put('/:id', isAuthenticated, async (req, res) => {
     const { id } = req.params;
-    const { status } = req.body; // Simplified for workflow
+    const { status } = req.body;
+    const { role, id: userId } = req.session.user;
 
     if (!status) {
-        return res.status(400).json({ message: 'Status field is required for update.'})
+        return res.status(400).json({ message: 'Status field is required for update.' });
     }
-
-    const sql = 'UPDATE tickets SET status = ?, lastUpdated = ? WHERE id = ?';
-    const params = [status, new Date().toISOString(), id];
 
     try {
         const db = await openDb();
+        const ticket = await db.get('SELECT * FROM tickets WHERE id = ?', id);
+
+        if (!ticket) {
+            return res.status(404).json({ message: 'Ticket not found' });
+        }
+
+        // User can close their own ticket, admin/tech can change any status
+        const isOwner = ticket.userId === userId;
+        const isAdminOrTech = role === 'admin' || role === 'tech';
+        const isClosing = status === 'Resolved';
+
+        if (!isAdminOrTech && (!isOwner || !isClosing)) {
+            return res.status(403).json({ message: 'Forbidden: You do not have permission to perform this action.' });
+        }
+
+        const sql = 'UPDATE tickets SET status = ?, lastUpdated = ? WHERE id = ?';
+        const params = [status, new Date().toISOString(), id];
+
         const result = await db.run(sql, params);
         if (result.changes === 0) {
-            return res.status(404).json({ message: 'Ticket not found' });
+            // This case should be rare given the check above, but it's good practice
+            return res.status(404).json({ message: 'Ticket not found or no changes made' });
         }
         res.json({ id: parseInt(id), status });
     } catch (err) {
+        console.error(err)
         res.status(500).json({ message: 'Failed to update ticket.' });
     }
 });
