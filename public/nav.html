@@ -1,0 +1,49 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+            <span class="fw-bold">Matalloy</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item admin-only">
+                    <a class="nav-link" href="/admin/dashboard.html">Dashboard</a>
+                </li>
+                 <li class="nav-item user-only">
+                    <a class="nav-link" href="/dashboard.html">Dashboard</a>
+                </li>
+                <li class="nav-item user-only">
+                    <a class="nav-link" href="/tickets.html">Tickets</a>
+                </li>
+                <li class="nav-item user-only">
+                    <a class="nav-link" href="/requisitions.html">Requisitions</a>
+                </li>
+                 <li class="nav-item admin-only">
+                    <a class="nav-link" href="/admin/users.html">Users</a>
+                </li>
+                <li class="nav-item admin-only">
+                    <a class="nav-link" href="/admin/announcements.html">Announcements</a>
+                </li>
+                <li class="nav-item admin-only">
+                    <a class="nav-link" href="/admin/reports.html">Reports</a>
+                </li>
+                <li class="nav-item admin-only">
+                    <a class="nav-link" href="/admin/settings.html">Settings</a>
+                </li>
+            </ul>
+            <div class="dropdown">
+                <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
+                    <strong id="username-placeholder">User</strong>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-dark text-small shadow" aria-labelledby="dropdownUser1">
+                    <li><a class="dropdown-item" href="/profile.html">Profile</a></li>
+                    <li class="admin-only"><a class="dropdown-item" href="/admin/settings.html">Settings</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="#" id="logout-link">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</nav>

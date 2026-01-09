@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+:root {
+    --matalloy-blue: #1f3a93;
+    --matalloy-gray: #f5f6fa;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--matalloy-gray);
+}
+
+.navbar {
+    background-color: var(--matalloy-blue) !important;
+}
+
+.navbar-brand {
+    font-weight: 600;
+}
+
+#ticket-list .list-group-item {
+    margin-bottom: 10px;
+    border-radius: 0.25rem;
+}
+
+.priority-badge {
+    display: inline-block;
+    padding: 0.35em 0.65em;
+    font-size: .75em;
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: baseline;
+    border-radius: 0.25rem;
+}
+
+.priority-critical { background-color: #dc3545; }
+.priority-high { background-color: #fd7e14; }
+.priority-normal { background-color: #0d6efd; }
+.priority-low { background-color: #198754; }
+
+.status-chip {
+    display: inline-block;
+    padding: 0.35em 0.65em;
+    font-size: .75em;
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: baseline;
+    border-radius: 50rem;
+}
+
+.status-open { background-color: #198754; }
+.status-in-progress { background-color: #ffc107; color: #000; }
+.status-closed { background-color: #6c757d; }
+
+.card {
+    border-radius: 1rem; /* rounded-2xl */
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* shadow-lg */
+}
+
+.btn {
+    transition: all 0.2s ease-in-out;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+table.dataTable tbody tr:hover {
+    background-color: #e9ecef;
+}

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="admin.css">
+    <style>
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .printable-area, .printable-area * {
+                visibility: visible;
+            }
+            .printable-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+            .no-print {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="nav-placeholder"></div>
+
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-4 no-print">
+            <h1 class="dashboard-title">Reports</h1>
+        </div>
+
+        <ul class="nav nav-tabs no-print" id="reports-tabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="ticket-reports-tab" data-bs-toggle="tab" data-bs-target="#ticket-reports-panel" type="button" role="tab">Tabular</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="analytics-tab" data-bs-toggle="tab" data-bs-target="#analytics-panel" type="button" role="tab">Analytics</button>
+            </li>
+        </ul>
+
+        <div class="tab-content pt-3">
+            <div class="tab-pane fade show active" id="ticket-reports-panel" role="tabpanel">
+                <div class="card mb-4 no-print">
+                    <div class="card-body">
+                        <h5 class="card-title">Filter Options</h5>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <label for="category-filter" class="form-label">Filter by Category</label>
+                                <select id="category-filter" class="form-select">
+                                    <option value="all">All Categories</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="ticket-reports-content"></div>
+                 <div id="requisition-reports-content" class="mt-5"></div>
+            </div>
+            <div class="tab-pane fade" id="analytics-panel" role="tabpanel">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Tickets by Category</h5>
+                                <canvas id="category-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Tickets by Status</h5>
+                                <canvas id="status-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Performance Metrics</h5>
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Metric</th>
+                                            <th>Value</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="metrics-table">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/nav.js"></script>
+    <script src="reports.js"></script>
+    <script src="/js/footer.js"></script>
+</body>
+</html>
