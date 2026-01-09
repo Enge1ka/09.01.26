@@ -16,7 +16,7 @@ const storage = multer.diskStorage({
 });
 const upload = multer({ storage });
 
-const closedStatuses = ['Fulfilled', 'Declined'];
+const closedStatuses = ['Fulfilled', 'Declined', 'Discarded'];
 
 // Helper to get requisitions based on status and user
 async function getRequisitions(isArchived, user) {

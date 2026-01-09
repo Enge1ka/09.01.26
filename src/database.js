@@ -123,7 +123,7 @@ async function initializeDatabase() {
 
 const ticketStatuses = {
     open: ['Open', 'In Progress', 'Awaiting User Response', 'Awaiting Parts'],
-    closed: ['Resolved', 'Closed']
+    closed: ['Resolved', 'Closed', 'Discarded']
 };
 
 module.exports = { openDb, initializeDatabase, ticketStatuses };
