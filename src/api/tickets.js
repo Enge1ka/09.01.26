@@ -70,6 +70,29 @@ router.get('/', isAuthenticated, async (req, res) => {
     }
 });
 
+// GET /api/tickets/all - Get ALL tickets for reporting
+router.get('/all', hasRole(['admin']), async (req, res) => {
+    try {
+        const db = await openDb();
+        const tickets = await db.all(`
+            SELECT
+                t.id, t.title, t.description, c.name as category, t.priority, t.status,
+                t.dateCreated, t.lastUpdated, t.assignedTo, t.userId, t.filePath,
+                u.username as userName,
+                d.name as departmentName
+            FROM tickets t
+            LEFT JOIN users u ON t.userId = u.id
+            LEFT JOIN departments d ON u.departmentId = d.id
+            LEFT JOIN categories c ON t.categoryId = c.id
+            ORDER BY t.lastUpdated DESC
+        `);
+        res.json(tickets);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: 'Failed to retrieve all tickets.' });
+    }
+});
+
 // GET /api/tickets/archived - Get ARCHIVED tickets
 router.get('/archived', isAuthenticated, async (req, res) => {
     try {
@@ -119,43 +142,25 @@ router.post('/', isAuthenticated, upload.single('attachment'), async (req, res) 
 });
 
 // PUT /api/tickets/:id - Update a ticket
-router.put('/:id', isAuthenticated, async (req, res) => {
+router.put('/:id', hasRole(['admin', 'tech']), async (req, res) => {
     const { id } = req.params;
-    const { status } = req.body;
-    const { role, id: userId } = req.session.user;
+    const { status } = req.body; // Simplified for workflow
 
     if (!status) {
-        return res.status(400).json({ message: 'Status field is required for update.' });
+        return res.status(400).json({ message: 'Status field is required for update.'})
     }
+
+    const sql = 'UPDATE tickets SET status = ?, lastUpdated = ? WHERE id = ?';
+    const params = [status, new Date().toISOString(), id];
 
     try {
         const db = await openDb();
-        const ticket = await db.get('SELECT * FROM tickets WHERE id = ?', id);
-
-        if (!ticket) {
-            return res.status(404).json({ message: 'Ticket not found' });
-        }
-
-        // User can close their own ticket, admin/tech can change any status
-        const isOwner = ticket.userId === userId;
-        const isAdminOrTech = role === 'admin' || role === 'tech';
-        const isClosing = status === 'Resolved';
-
-        if (!isAdminOrTech && (!isOwner || !isClosing)) {
-            return res.status(403).json({ message: 'Forbidden: You do not have permission to perform this action.' });
-        }
-
-        const sql = 'UPDATE tickets SET status = ?, lastUpdated = ? WHERE id = ?';
-        const params = [status, new Date().toISOString(), id];
-
         const result = await db.run(sql, params);
         if (result.changes === 0) {
-            // This case should be rare given the check above, but it's good practice
-            return res.status(404).json({ message: 'Ticket not found or no changes made' });
+            return res.status(404).json({ message: 'Ticket not found' });
         }
         res.json({ id: parseInt(id), status });
     } catch (err) {
-        console.error(err)
         res.status(500).json({ message: 'Failed to update ticket.' });
     }
 });

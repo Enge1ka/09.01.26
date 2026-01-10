@@ -58,6 +58,26 @@ router.get('/', isAuthenticated, async (req, res) => {
     }
 });
 
+// GET /api/requisitions/all - Get ALL requisitions for reporting
+router.get('/all', hasRole(['admin']), async (req, res) => {
+    try {
+        const db = await openDb();
+        const requisitions = await db.all(`
+            SELECT
+                r.id, r.itemRequested, r.quantity, r.reason, r.urgencyLevel,
+                r.status, r.dateCreated, r.filePath, r.userId,
+                u.username as userName
+            FROM requisitions r
+            LEFT JOIN users u ON r.userId = u.id
+            ORDER BY r.dateCreated DESC
+        `);
+        res.json(requisitions);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: 'Failed to retrieve all requisitions.' });
+    }
+});
+
 // GET /api/requisitions/archived - Get ARCHIVED requisitions based on user role
 router.get('/archived', isAuthenticated, async (req, res) => {
     try {

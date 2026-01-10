@@ -119,6 +119,7 @@ async function initializeDatabase() {
         }
         await stmt.finalize();
     }
+
 }
 
 const ticketStatuses = {
