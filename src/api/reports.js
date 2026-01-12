@@ -9,13 +9,13 @@ router.get('/tickets/csv', hasRole(['admin']), async (req, res) => {
     try {
         const db = await openDb();
         const tickets = await db.all(`
-            SELECT t.id, t.title, t.description, c.name as category, t.priority, t.status, t.dateCreated, t.lastUpdated, t.assignedTo, u.username as userName
+            SELECT t.id, t.title, t.description, c.name as category, t.priority, t.status, t.dateCreated, t.lastUpdated, t.assignedTo, u.username as userName, strftime('%Y-%m', t.dateCreated) as month
             FROM tickets t
             JOIN users u ON t.userId = u.id
             JOIN categories c ON t.categoryId = c.id
         `);
 
-        const fields = ['id', 'title', 'description', 'category', 'priority', 'status', 'dateCreated', 'lastUpdated', 'assignedTo', 'userName'];
+        const fields = ['id', 'title', 'description', 'category', 'priority', 'status', 'dateCreated', 'lastUpdated', 'assignedTo', 'userName', 'month'];
         const opts = { fields };
         const parser = new Parser(opts);
         const csv = parser.parse(tickets);
@@ -34,12 +34,12 @@ router.get('/requisitions/csv', hasRole(['admin']), async (req, res) => {
     try {
         const db = await openDb();
         const requisitions = await db.all(`
-            SELECT r.id, r.itemRequested, r.quantity, r.reason, r.urgencyLevel, r.status, r.dateCreated, u.username as userName
+            SELECT r.id, r.itemRequested, r.quantity, r.reason, r.urgencyLevel, r.status, r.dateCreated, u.username as userName, strftime('%Y-%m', r.dateCreated) as month
             FROM requisitions r
             JOIN users u ON r.userId = u.id
         `);
 
-        const fields = ['id', 'itemRequested', 'quantity', 'reason', 'urgencyLevel', 'status', 'dateCreated', 'userName'];
+        const fields = ['id', 'itemRequested', 'quantity', 'reason', 'urgencyLevel', 'status', 'dateCreated', 'userName', 'month'];
         const opts = { fields };
         const parser = new Parser(opts);
         const csv = parser.parse(requisitions);

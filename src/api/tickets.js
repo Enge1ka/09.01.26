@@ -70,6 +70,29 @@ router.get('/', isAuthenticated, async (req, res) => {
     }
 });
 
+// GET /api/tickets/all - Get ALL tickets for reporting
+router.get('/all', hasRole(['admin']), async (req, res) => {
+    try {
+        const db = await openDb();
+        const tickets = await db.all(`
+            SELECT
+                t.id, t.title, t.description, c.name as category, t.priority, t.status,
+                t.dateCreated, t.lastUpdated, t.assignedTo, t.userId, t.filePath,
+                u.username as userName,
+                d.name as departmentName
+            FROM tickets t
+            LEFT JOIN users u ON t.userId = u.id
+            LEFT JOIN departments d ON u.departmentId = d.id
+            LEFT JOIN categories c ON t.categoryId = c.id
+            ORDER BY t.lastUpdated DESC
+        `);
+        res.json(tickets);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: 'Failed to retrieve all tickets.' });
+    }
+});
+
 // GET /api/tickets/archived - Get ARCHIVED tickets
 router.get('/archived', isAuthenticated, async (req, res) => {
     try {
